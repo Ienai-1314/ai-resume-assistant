@@ -1,0 +1,17 @@
+{
+  "name": "ai-resume-assistant",
+  "version": "0.1.0",
+  "description": "A local AI-ready resume assistant that aligns truthful resumes to job descriptions.",
+  "type": "module",
+  "private": false,
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "harness": "node scripts/harness.mjs",
+    "verify": "npm test && npm run harness"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT"
+}

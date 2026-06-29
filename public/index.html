@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI 简历助手</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace" aria-label="AI 简历助手工作台">
+        <header class="topbar">
+          <div>
+            <h1>AI 简历助手</h1>
+            <p>JD 对齐、证据边界、ATS 友好表达</p>
+          </div>
+          <div class="status-pill" id="modePill">本地确定性分析</div>
+        </header>
+
+        <section class="inputs" aria-label="输入区">
+          <label class="field">
+            <span>岗位 JD</span>
+            <textarea id="jdText" spellcheck="false" placeholder="粘贴目标岗位 JD"></textarea>
+          </label>
+          <label class="field">
+            <span>当前简历</span>
+            <textarea id="resumeText" spellcheck="false" placeholder="粘贴你的真实简历文本"></textarea>
+          </label>
+        </section>
+
+        <section class="toolbar" aria-label="操作区">
+          <button id="sampleButton" type="button" class="secondary">填入样例</button>
+          <label class="toggle">
+            <input id="useAI" type="checkbox" />
+            <span>可选 LLM 增强</span>
+          </label>
+          <button id="analyzeButton" type="button" class="primary">分析简历</button>
+        </section>
+
+        <section class="results" aria-live="polite">
+          <div class="score-panel">
+            <div class="score-ring" id="scoreRing" style="--score: 0">
+              <span id="scoreValue">--</span>
+            </div>
+            <div>
+              <h2 id="gradeLabel">等待分析</h2>
+              <p id="summaryText">输入 JD 与简历后生成匹配分析。</p>
+            </div>
+          </div>
+
+          <div class="result-grid">
+            <article>
+              <h3>命中关键词</h3>
+              <div id="matchedKeywords" class="chips"></div>
+            </article>
+            <article>
+              <h3>待确认缺口</h3>
+              <div id="missingKeywords" class="chips warning"></div>
+            </article>
+            <article>
+              <h3>风险提示</h3>
+              <ul id="risks"></ul>
+            </article>
+            <article>
+              <h3>补充问题</h3>
+              <ul id="questions"></ul>
+            </article>
+          </div>
+
+          <section class="markdown-panel">
+            <div class="panel-head">
+              <h3>优化版 Markdown</h3>
+              <button id="copyButton" type="button" class="secondary">复制</button>
+            </div>
+            <pre id="optimizedMarkdown"></pre>
+          </section>
+        </section>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
